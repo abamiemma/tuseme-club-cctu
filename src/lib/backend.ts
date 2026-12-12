@@ -91,9 +91,9 @@ export async function testConnection(config: BackendConfig): Promise<ConnectionT
         storageKey: "tuseme-connection-test",
       },
     });
-    const { error } = await probe.from("settings").select("id", { head: true, count: "exact" });
+    const { error } = await probe.from("settings").select("id").limit(0);
     if (!error) return { status: "ok", message: "Connected. The database script has been run." };
-    const message = error.message ?? "Unknown error";
+    const message = error.message?.trim() || "Connection failed. Check the Project URL, public key and API permissions.";
     if (error.code === "PGRST205" || error.code === "42P01" || /does not exist|schema cache/i.test(message)) {
       return {
         status: "no-tables",
