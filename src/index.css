@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "DM Sans", ui-sans-serif, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-canvas: #f7f4ee;
+  --color-paper: #fffdfa;
+  --color-ink: #231a33;
+  --color-ink-soft: #4c425b;
+  --color-muted: #777080;
+  --color-line: #e8e1d6;
+
+  --color-plum-950: #190b2e;
+  --color-plum-900: #261243;
+  --color-plum-800: #321956;
+  --color-plum-700: #412270;
+  --color-plum-600: #57338e;
+  --color-plum-500: #7047ac;
+  --color-plum-400: #946fce;
+  --color-plum-300: #b89ae0;
+  --color-plum-200: #d9c9ee;
+  --color-plum-100: #ece4f8;
+  --color-plum-50: #f6f1fc;
+
+  --color-orange-700: #b8460c;
+  --color-orange-600: #d95a12;
+  --color-orange-500: #f2721f;
+  --color-orange-400: #ff8f4a;
+  --color-orange-200: #ffd2b3;
+  --color-orange-100: #ffe6d5;
+  --color-orange-50: #fff4ec;
+
+  --color-sun-600: #b88100;
+  --color-sun-500: #eaa800;
+  --color-sun-400: #ffc93c;
+  --color-sun-200: #ffe38f;
+  --color-sun-100: #fff0bf;
+  --color-sun-50: #fff9e6;
+
+  --color-teal-600: #0e7c6b;
+  --color-teal-100: #d7f1ec;
+  --color-rose-600: #bd3a62;
+  --color-rose-100: #fbe2e9;
+  --color-blue-600: #2f5fa8;
+  --color-blue-100: #e3ecfa;
+  --color-green-600: #2f7d4f;
+  --color-green-100: #ddf1e4;
+
+  /* Institutional partner colours */
+  --color-cctu-blue: #1e5aa8;
+  --color-cctu-navy: #0d2f62;
+  --color-cctu-gold: #ffd21f;
+  --color-cctu-red: #d33a1e;
+  --color-fawe-navy: #1b1464;
+  --color-fawe-violet: #2e2397;
+  --color-fawe-amber: #fcb316;
+
+  --shadow-soft: 0 1px 2px rgba(35, 26, 51, 0.03), 0 10px 28px -18px rgba(35, 26, 51, 0.22);
+  --shadow-lift: 0 22px 48px -24px rgba(35, 26, 51, 0.34);
+  --shadow-plum: 0 22px 46px -22px rgba(38, 18, 67, 0.55);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-slide-in: slide-in 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: #ffc93c;
+    color: #261243;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line/80 bg-white shadow-soft;
+  }
+  .eyebrow {
+    @apply text-[10.5px] font-bold uppercase tracking-[0.18em];
+  }
+  .page-title {
+    @apply font-display text-[27px] font-extrabold leading-tight tracking-[-0.025em] text-ink sm:text-[32px];
+  }
+  .field-label {
+    @apply mb-1.5 block text-[11.5px] font-bold uppercase tracking-[0.08em] text-ink-soft;
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[14px] text-ink shadow-[0_1px_1px_rgba(35,26,51,0.02)] outline-none transition placeholder:text-muted/70 focus:border-plum-400 focus:ring-4 focus:ring-plum-100;
+  }
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum-400 focus-visible:ring-offset-2;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .thin-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .thin-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #d9d2c6;
+  }
+  .hero-texture {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .paper-texture {
+    background-image: radial-gradient(rgba(38, 18, 67, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-block {
+    display: block !important;
+  }
+}

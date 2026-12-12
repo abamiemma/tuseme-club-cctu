@@ -1,0 +1,24 @@
+# Read by Netlify and Cloudflare Pages. Other hosts simply ignore this file.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Always fetch the newest version of the app and the connection settings.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/config.json
+  Cache-Control: no-store
+
+# Photos and logos can be cached for a day (so replacing them shows up quickly).
+/images/*
+  Cache-Control: public, max-age=86400
+
+/logos/*
+  Cache-Control: public, max-age=86400
