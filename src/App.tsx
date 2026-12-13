@@ -17,6 +17,7 @@ import { Finances } from "./pages/Finances";
 import { Constitution } from "./pages/Constitution";
 import { Setup } from "./pages/Setup";
 import { GoLive } from "./pages/GoLive";
+import { InstallProvider } from "./components/InstallApp";
 
 const validPages: PageKey[] = [
   "overview",
@@ -97,10 +98,12 @@ function Shell() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <SettingsProvider>
-        <Shell />
-      </SettingsProvider>
-    </AuthProvider>
+    <InstallProvider>
+      <AuthProvider>
+        <SettingsProvider>
+          <Shell />
+        </SettingsProvider>
+      </AuthProvider>
+    </InstallProvider>
   );
 }

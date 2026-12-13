@@ -36,6 +36,7 @@ import { roleLabels, useAuth } from "../lib/auth";
 import { partnerLogos, useSettings } from "../lib/settings";
 import type { PageKey } from "../types";
 import { Avatar, Badge, Button, Modal, ProgressBar } from "./ui";
+import { InstallAppButton } from "./InstallApp";
 import { dayDiff, fmt, greeting, prettyDate, relativeShort, time12 } from "../lib/date";
 
 type NavItem = { key: PageKey; label: string; icon: LucideIcon; short: string };
@@ -236,6 +237,7 @@ export function Layout({
         </nav>
 
         <div className="relative border-t border-white/10 p-3.5">
+          <InstallAppButton appearance="sidebar" className="mb-2" />
           <button
             onClick={() => navigate("setup")}
             className="focus-ring mb-2 flex w-full items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left transition hover:bg-white/[0.08]"
@@ -339,6 +341,7 @@ export function Layout({
                 })}
               </div>
             ))}
+            <InstallAppButton appearance="mobile" className="mb-3" />
             <div className="mt-auto rounded-xl bg-white/[0.06] p-4">
               <p className="text-[11px] font-bold">Confidential support</p>
               <p className="mt-1 text-[10px] leading-relaxed text-white/45">
@@ -376,6 +379,7 @@ export function Layout({
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
+              <InstallAppButton className="hidden sm:inline-flex" />
               <button
                 onClick={() => setSearchOpen(true)}
                 className="focus-ring hidden h-9 w-[230px] items-center gap-2 rounded-xl border border-line bg-white px-3 text-[12px] text-muted transition hover:border-plum-200 md:flex xl:w-[290px]"
@@ -641,13 +645,32 @@ export function Layout({
             <p className="text-[13px] font-bold text-ink">{currentUser.name}</p>
             <p className="text-[11px] text-muted">{currentUser.programme}</p>
             <div className="mt-1.5 flex items-center gap-1">
-              <Badge tone="sun">{remote ? roleLabels[auth.role] : "Executive"}</Badge>
+              <Badge tone="sun">
+                {remote ? `System: ${roleLabels[auth.role]}` : "Executive"}
+              </Badge>
               <Badge tone="green">
                 <ShieldCheck size={10} /> Good standing
               </Badge>
             </div>
           </div>
         </div>
+        {remote && !auth.profile?.member_id && (
+          <div className="mt-3 rounded-xl border border-sun-200 bg-sun-50 p-3 text-[10.5px] leading-relaxed text-ink-soft">
+            <strong className="text-ink">Your elected office is not linked yet.</strong> Administrator is
+            system access, not a Club office. Add your profile under Members with your title (for example
+            “Vice President/Chair”), then link it under Go live → Admin tools.
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={() => { setProfileOpen(false); navigate("members"); }}>
+                Open Members
+              </Button>
+              {auth.perms.admin && (
+                <Button size="sm" variant="ghost" onClick={() => { setProfileOpen(false); navigate("golive"); }}>
+                  Link account
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
         <div className="mt-4 space-y-2.5">
           <div className="flex items-center gap-2 text-[11.5px] text-ink-soft">
             <Mail size={13} className="text-muted" /> {currentUser.email}

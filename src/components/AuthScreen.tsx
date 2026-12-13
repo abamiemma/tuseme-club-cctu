@@ -16,6 +16,7 @@ import { partnerLogos, useSettings } from "../lib/settings";
 import { SpeakOut } from "../pages/SpeakOut";
 import { LogoMark } from "./Layout";
 import { Button, Field, TextInput } from "./ui";
+import { InstallAppButton } from "./InstallApp";
 import { cn } from "../utils/cn";
 
 type Mode = "signin" | "signup" | "forgot" | "recovery";
@@ -107,6 +108,7 @@ export function PendingApproval() {
               Sign out
             </Button>
           </div>
+          <InstallAppButton appearance="auth" />
         </div>
       </div>
     </div>
@@ -382,6 +384,8 @@ export function AuthScreen() {
               </button>
             )}
           </div>
+
+          <InstallAppButton appearance="auth" className="mt-4" />
 
           <button
             onClick={() => setView("speak")}
