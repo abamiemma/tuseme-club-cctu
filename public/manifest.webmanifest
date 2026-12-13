@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "TUSEME Club - Let Us Speak Out",
+  "short_name": "TUSEME",
+  "description": "Cape Coast Technical University TUSEME Club workspace for activities, membership, and student support.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#261243",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/tuseme-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/tuseme-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/tuseme-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
